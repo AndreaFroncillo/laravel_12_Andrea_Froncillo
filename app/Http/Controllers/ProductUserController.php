@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ProductUser;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\ProductRequest;
 
 class ProductUserController extends Controller
@@ -31,15 +32,21 @@ class ProductUserController extends Controller
     public function store(ProductRequest $request)
     {
         
-        ProductUser::create([
+        $productUser = ProductUser::create([
 
 
             'name' => $request->name,
             'category' => $request->category,
             'description' => $request->description,
             'price' => $request->price,
-            'img' => $request->file('img')?->store('img', 'public')
+            'user_id' => Auth::user()->id
+            // 'img' => $request->file('img')?->store('img', 'public')
         ]);
+
+        if($request->file('img')){
+            $productUser->img = $request->file('img')->store('img', 'public');
+            $productUser->save();
+        }
 
         return redirect()->back()->with('message', 'Prodotto inserito con successo');
     }
@@ -71,7 +78,7 @@ class ProductUserController extends Controller
         'price' => $request->price,
         'description' => $request->description,
     ]);
-
+    
     if ($request->img) {
         $request->validate(['img' => 'image']);
         $productUser->update([

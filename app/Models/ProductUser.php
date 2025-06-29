@@ -14,6 +14,12 @@ class ProductUser extends Model
         'category',
         'description',
         'price',
-        'img'
+        'img',
+        'user_id'
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

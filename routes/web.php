@@ -16,7 +16,7 @@ Route::get('/product/detail/{id}', [ProductController::class, 'detail'])->name('
 // ProductUser Controller
 Route::get('/product/user/create', [ProductUserController::class, 'create'])->name('product_users.create')->middleware('auth');
 Route::post('product/user/store', [ProductUserController::class, 'store'])->name('product_users.store')->middleware('auth');
-Route::get('/product/user/index', [ProductUserController::class, 'index'])->name('product_users.index')->middleware('auth');
+Route::get('/product/user/index', [ProductUserController::class, 'index'])->name('product_users.index');
 Route::get('/product/user/show/{productUser}', [ProductUserController::class, 'show'])->name('product_users.show')->middleware('auth');
 
 Route::get('/product/user/edit/{productUser}', [ProductUserController::class, 'edit'])->name('product_users.edit')->middleware('auth');

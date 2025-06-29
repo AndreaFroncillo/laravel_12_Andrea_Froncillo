@@ -20,10 +20,13 @@
                     <div class="card-body">
                         <h4 class="card-title">{{$productUser->name}}</h4>
                         <h4 class="card-title">{{$productUser->category}}</h4>
+                        <p class="card-subtitle">Creato dall'utente {{$productUser->user?->name}}</p>
                         <p class="card-subtitle">{{$productUser->price}} €</p>
                         <p class="card-text">{{$productUser->description}}</p>
                         <a href="{{route('product_users.show', compact('productUser'))}}" class="btn btn-primary">Dettaglio Prodotto</a>
-                        <a href="{{route('product_users.edit', compact('productUser'))}}" class="btn btn-primary mt-3">Modifica il Prodotto</a>
+                        @if(auth()->id() === $productUser->user_id)
+                            <a href="{{route('product_users.edit', compact('productUser'))}}" class="btn btn-primary mt-3">Modifica il Prodotto</a>
+                        @endif
                     </div>
                 </div>
             </div>

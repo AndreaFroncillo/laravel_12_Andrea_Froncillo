@@ -20,6 +20,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{route('aboutus')}}">Chi siamo</a>
                     </li>
+                    <li>
+                        <a class="dropdown-item" href="{{route('product_users.index')}}">Prodotti degli Utenti</a>
+                    </li>
                     @guest
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -46,7 +49,7 @@
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark">
                             <li><a class="dropdown-item" href="{{route('product_users.create')}}">Crea Prodotto</a></li>
-                            <li><a class="dropdown-item" href="{{route('product_users.index')}}">I tuoi Prodotti</a></li>
+                            
                             <li>
                                 <hr class="dropdown-divider">
                             </li>
